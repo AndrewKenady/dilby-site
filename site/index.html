@@ -355,8 +355,9 @@ footer .brand { font-size: 1.15rem; }
       <p class="acro" aria-label="Dilby: Distributed Intelligence Living Beside You"><b>D</b>istributed <b>I</b>ntelligence <b>L</b>iving <b>B</b>eside <b>Y</b>ou</p>
       <p class="lede">Chat, voice, meeting notes, a memory your household shares and a coding agent, all running on one computer you own. Nothing you type, say or record leaves the house.</p>
       <ul class="chips" aria-label="At a glance">
+        <li class="chip">Free</li>
+        <li class="chip">Open source at launch</li>
         <li class="chip">Runs locally</li>
-        <li class="chip">No subscription</li>
         <li class="chip">Your data stays home</li>
       </ul>
       <div class="cta-row">
@@ -491,7 +492,7 @@ Added six tests to <span class="t">parser.test.ts</span>, covering time zones an
         <dl>
           <div><dt>0.13 Wh</dt><dd>for a typical reply, less than an LED bulb uses in a minute</dd></div>
           <div><dt>1 install</dt><dd>for everyone in your household or group</dd></div>
-          <div><dt>$0</dt><dd>per seat, per month, forever, for homes and communities</dd></div>
+          <div><dt>$0</dt><dd>for Dilby itself: free, with no seats and no subscription</dd></div>
         </dl>
         <p class="spec">Measured by Dilby's own meter: median GPU energy over 16 replies on one laptop (RTX 4080 Laptop GPU), at $0.17 per kWh. Your hardware and rates will differ.</p>
       </div>
@@ -562,7 +563,7 @@ Added six tests to <span class="t">parser.test.ts</span>, covering time zones an
       <div class="head">
         <p class="eyebrow">For organizations</p>
         <h2 id="orgs-t">Small organizations and non-profits, too.</h2>
-        <p class="lede">Boards and committees, clinics, schools, food banks, faith groups and small firms: anywhere records shouldn't leave the building. Dilby is free for personal and community use; pricing for other organizations isn't set yet, so tell us what you need.</p>
+        <p class="lede">Boards and committees, clinics, schools, food banks, faith groups and small firms: anywhere records shouldn't leave the building. Dilby is free for organizations too, so tell us what you need.</p>
       </div>
       <div class="two">
         <div class="panel reveal">
@@ -665,7 +666,8 @@ Added six tests to <span class="t">parser.test.ts</span>, covering time zones an
         <details><summary>How does it compare with ChatGPT or Claude?</summary><p>You get the same kinds of features: chat, a thinking mode, voice, meeting notes and a coding agent. The intelligence comes from an open-weight model (Qwen4 35B-A3B) running on your graphics card. It's strong at everyday writing, questions, summaries and code, but the biggest cloud models are still ahead on the hardest problems. In exchange you get privacy, a fixed cost and a memory your group shares.</p></details>
         <details><summary>Does it need the internet?</summary><p>Only to download things during setup: the model (about 37 GB) and any extras you pick. After that Dilby runs with the network cable unplugged, voice, meeting notes and directions included.</p></details>
         <details><summary>What hardware do I need?</summary><p>A Windows 10 or 11 PC with an NVIDIA graphics card with 12 GB of memory (AMD and Intel cards work through Vulkan, more slowly), 32 GB of RAM and about 45 GB of free disk, plus room for any extras. Voice and notes run on the processor. Linux and macOS work from source.</p></details>
-        <details><summary>Is it free?</summary><p>Yes, for personal and community use, with every feature and no subscription. Other organizations will pay for team controls, sign-in, scale and support; pricing isn't set yet.</p></details>
+        <details><summary>Is it free?</summary><p>Yes. Dilby is free, with every feature and no subscription. You pay only for the computer it runs on and its electricity.</p></details>
+        <details><summary>Is it open source?</summary><p>Not yet, but it will be: Dilby's source code is planned to be published when it launches, so anyone can read it, check what it does with their data and build on it.</p></details>
         <details><summary>Who can read my meeting notes?</summary><p>Only you. Other members can't open them, neither can the host in the app, and Dilby never turns them into shared memories. The audio is transcribed on Dilby's computer and isn't kept; only the text is saved, until you delete it.</p></details>
         <details><summary>How is it different from Ollama or Open WebUI?</summary><p>Those are great tools for one person. Dilby is built for a household or group: one install serves everyone on your network, the host approves who joins, and Dilby keeps a shared memory with authorship. Voice, meeting notes and a coding agent come built in.</p></details>
       </div>
@@ -676,7 +678,7 @@ Added six tests to <span class="t">parser.test.ts</span>, covering time zones an
 <footer>
   <div class="wrap">
     <a class="brand" href="#main"><svg class="mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffd23f"/><circle cx="26" cy="40" r="13" fill="#ff6fa5"/><path d="M26 27A13 13 0 0 1 39 40H26Z" fill="#14142b"/><rect x="39" y="10" width="8" height="43" rx="1.5" fill="#3b5bff"/></svg>Dilby</a>
-    <span>Distributed Intelligence Living Beside You · AI that stays at home.</span>
+    <span>Distributed Intelligence Living Beside You · AI that stays at home. Free, and open source at launch.</span>
     <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   </div>
 </footer>
