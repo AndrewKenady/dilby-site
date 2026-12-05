@@ -7,24 +7,28 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Dilby Early Access</title>
 <style>
+/* Outfit (SIL Open Font License, fonts/OFL-Outfit.txt), served from this site so no request goes to Google. */
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/outfit-normal-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/outfit-normal-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
-  --bg: #f8f7f4;
-  --bg-2: #f0ede6;
+  /* Block Party: Dilby's brand. Sunshine, pink and electric blue on white, like a street-party poster. */
+  --bg: #ffffff;
+  --bg-2: #f5f6ff;
   --surface: #ffffff;
-  --text: #1b1916;
-  --text-2: #57514a;
-  --text-3: #837b71;
-  --line: #e4dfd6;
-  --accent: #a8500c;
-  --accent-soft: #fbe9d6;
-  --accent-ink: #fff8ee;
-  --ember-a: #ec7a2c;
-  --ember-b: #ffc466;
-  --glow: rgba(240, 120, 44, .10);
-  --ok: #3f7d4e;
-  --danger: #b3261e;
-  --font-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Iowan Old Style", "Sitka Display", "Sitka Heading", Charter, "Bitstream Charter", Georgia, serif;
+  --text: #14142b;
+  --text-2: #45466a;
+  --text-3: #5d5f80;
+  --line: #dfe2f3;
+  --accent: #3b5bff;
+  --accent-soft: #eef0ff;
+  --accent-ink: #ffffff;
+  --sun: #ffd23f;
+  --pink: #ff6fa5;
+  --glow: rgba(59, 91, 255, .10);
+  --ok: #0f7552;
+  --danger: #cc2a44;
+  --font-sans: "Outfit", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Outfit", "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
   --measure: 62ch;
   --r: 14px;
@@ -32,43 +36,43 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #15110e;
-    --bg-2: #1b1612;
-    --surface: #1e1814;
-    --text: #f5ede3;
-    --text-2: #c9bcad;
-    --text-3: #978a7b;
-    --line: #342a23;
-    --accent: #ffae48;
-    --accent-soft: #33241a;
-    --accent-ink: #1a110a;
-    --glow: rgba(255, 174, 72, .12);
-    --ok: #8fcf9c;
-    --danger: #ff8a80;
+    --bg: #111226;
+    --bg-2: #15172e;
+    --surface: #191b35;
+    --text: #f3f3ff;
+    --text-2: #c4c6ea;
+    --text-3: #9da0c8;
+    --line: #2f3360;
+    --accent: #8fa2ff;
+    --accent-soft: #22254a;
+    --accent-ink: #0c1033;
+    --glow: rgba(143, 162, 255, .12);
+    --ok: #69d8a4;
+    --danger: #ff8a9a;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #15110e;
-  --bg-2: #1b1612;
-  --surface: #1e1814;
-  --text: #f5ede3;
-  --text-2: #c9bcad;
-  --text-3: #978a7b;
-  --line: #342a23;
-  --accent: #ffae48;
-  --accent-soft: #33241a;
-  --accent-ink: #1a110a;
-  --glow: rgba(255, 174, 72, .12);
-  --ok: #8fcf9c;
-  --danger: #ff8a80;
+  --bg: #111226;
+  --bg-2: #15172e;
+  --surface: #191b35;
+  --text: #f3f3ff;
+  --text-2: #c4c6ea;
+  --text-3: #9da0c8;
+  --line: #2f3360;
+  --accent: #8fa2ff;
+  --accent-soft: #22254a;
+  --accent-ink: #0c1033;
+  --glow: rgba(143, 162, 255, .12);
+  --ok: #69d8a4;
+  --danger: #ff8a9a;
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { background: var(--bg); color: var(--text); font: 16px/1.6 var(--font-sans); padding-inline: 20px; }
 .wrap { max-width: 1080px; margin-inline: auto; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -.01em; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.1; text-wrap: balance; margin: 0; letter-spacing: -.02em; }
 h1 { font-size: clamp(2.3rem, 5.6vw, 4rem); }
 h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
 h3 { font-size: 1.2rem; }
@@ -85,7 +89,7 @@ section { padding-block: clamp(44px, 6vw, 72px); border-top: 1px solid var(--lin
 
 /* Top bar */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
-.brand { display: flex; align-items: center; gap: 10px; font: 600 1.3rem/1 var(--font-display); color: var(--text); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 1.35rem/1 var(--font-display); color: var(--text); text-decoration: none; }
 .brand svg { width: 34px; height: 34px; }
 .top nav { display: flex; gap: 22px; align-items: center; font-size: .92rem; }
 .top nav a:not(.btn) { color: var(--text-2); text-decoration: none; }
@@ -108,7 +112,7 @@ section { padding-block: clamp(44px, 6vw, 72px); border-top: 1px solid var(--lin
 .fine { font-size: .85rem; color: var(--text-3); }
 @media (max-width: 880px) { .hero { grid-template-columns: 1fr; padding-block: 24px 56px; } }
 
-/* The room: devices around one hearth */
+/* The room: devices around one Dilby */
 .room { margin: 0; position: relative; background: radial-gradient(60% 60% at 50% 50%, var(--glow), transparent 70%), var(--bg-2); border: 1px solid var(--line); border-radius: 20px; padding: 22px; display: grid; gap: 16px; }
 .room svg.map { width: 100%; height: auto; display: block; }
 .map text { font: 600 12px var(--font-mono); fill: var(--text-2); }
@@ -186,7 +190,7 @@ section { padding-block: clamp(44px, 6vw, 72px); border-top: 1px solid var(--lin
 .flow { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 14px; }
 .person { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
 .avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: 700 .85rem var(--font-sans); color: var(--accent-ink); background: var(--accent); }
-.avatar.b { background: var(--text-2); color: var(--bg); }
+.avatar.b { background: var(--pink); color: #14142b; }
 .bubble { background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: .92rem; }
 .fact { display: flex; align-items: center; gap: 10px; margin-left: 48px; padding: 8px 12px; border: 1px dashed var(--accent); border-radius: 10px; font: .82rem/1.4 var(--font-mono); color: var(--text-2); }
 .fact b { color: var(--accent); font-weight: 600; }
@@ -235,12 +239,14 @@ td li b { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nu
 @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
 
 /* For tinkerers */
-.term { background: #120e0b; border: 1px solid #342a23; border-radius: 16px; overflow: hidden; color: #efe6da; }
-.term-bar { display: flex; gap: 6px; padding: 12px 14px; border-bottom: 1px solid #342a23; }
-.term-bar span { width: 10px; height: 10px; border-radius: 50%; background: #4a3c31; }
+.term { background: #14142b; border: 1px solid #2f3360; border-radius: 16px; overflow: hidden; color: #f3f3ff; }
+.term-bar { display: flex; gap: 6px; padding: 12px 14px; border-bottom: 1px solid #2f3360; }
+.term-bar span { width: 10px; height: 10px; border-radius: 50%; background: #ff6fa5; }
+.term-bar span + span { background: #ffd23f; }
+.term-bar span + span + span { background: #8fa2ff; }
 .term pre { margin: 0; padding: 18px 20px; overflow-x: auto; font: .84rem/1.65 var(--font-mono); white-space: pre; }
-.term b { color: #ffae48; font-weight: 600; }
-.term .c { color: #978a7b; }
+.term b { color: #ffd23f; font-weight: 600; }
+.term .c { color: #a3a5cc; }
 
 /* Organizations */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -285,7 +291,7 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; display: f
 <div class="wrap">
   <header class="top">
     <a class="brand" href="#top" aria-label="Dilby home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="t1" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2e221b"/><stop offset="1" stop-color="#140e0b"/></linearGradient><radialGradient id="g1" cx="32" cy="37" r="26" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffae48" stop-opacity=".5"/><stop offset=".42" stop-color="#f0782c" stop-opacity=".16"/><stop offset="1" stop-color="#f0782c" stop-opacity="0"/></radialGradient><linearGradient id="e1" x1="23" y1="0" x2="41" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ec7a2c"/><stop offset=".55" stop-color="#ffc466"/><stop offset="1" stop-color="#f38f30"/></linearGradient><linearGradient id="r1" x1="0" y1="8" x2="0" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff8ee"/><stop offset="1" stop-color="#f5dcbf"/></linearGradient></defs><path d="M8 0H56V4H60V8H64V56H60V60H56V64H8V60H4V56H0V8H4V4H8Z" fill="url(#t1)"/><path d="M8 0H56V4H60V8H64V56H60V60H56V64H8V60H4V56H0V8H4V4H8Z" fill="url(#g1)"/><rect x="23" y="32.25" width="18" height="7.5" fill="url(#e1)"/><circle cx="32" cy="36" r="16" fill="none" stroke="url(#r1)" stroke-width="7.5"/><path d="M44.25 9.5 51.75 6.5V55.75H44.25Z" fill="url(#r1)"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#ffd23f"/><circle cx="26" cy="40" r="13" fill="#ff6fa5"/><path d="M26 27A13 13 0 0 1 39 40H26Z" fill="#14142b"/><rect x="39" y="10" width="8" height="43" rx="1" fill="#3b5bff"/></svg>
       Dilby
     </a>
     <nav aria-label="Page sections">
@@ -333,12 +339,12 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; display: f
           <!-- desktop -->
           <rect class="dev" x="348" y="82" width="62" height="40" rx="4"/><path class="dev-ink" d="M379 122v10M366 134h26"/>
           <text x="379" y="154" text-anchor="middle">Office PC</text>
-          <!-- the hearth -->
-          <g transform="translate(213 78)">
-            <path d="M8 0H48V4H52V8H56V48H52V52H48V56H8V52H4V48H0V8H4V4H8Z" fill="#1e1612"/>
-            <rect x="20.1" y="28.2" width="15.8" height="6.6" fill="url(#e1)"/>
-            <circle cx="28" cy="31.5" r="14" fill="none" stroke="#fff3e2" stroke-width="6.6"/>
-            <path d="M38.7 8.3 45.3 5.7V48.8H38.7Z" fill="#fff3e2"/>
+          <!-- Dilby: the Block Party mark -->
+          <g transform="translate(213 78) scale(.875)">
+            <rect width="64" height="64" rx="12" fill="#ffd23f"/>
+            <circle cx="26" cy="40" r="13" fill="#ff6fa5"/>
+            <path d="M26 27A13 13 0 0 1 39 40H26Z" fill="#14142b"/>
+            <rect x="39" y="10" width="8" height="43" rx="1" fill="#3b5bff"/>
           </g>
           <text x="241" y="156" text-anchor="middle">Dilby · one GPU</text>
         </svg>
