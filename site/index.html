@@ -3,620 +3,613 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Dilby gives your household or organization the features of frontier AI apps, from chat and voice to private meeting notes, on a computer you own, for the cost of electricity. Nothing reaches OpenAI, Anthropic, Meta or Google.">
+<meta name="description" content="Dilby is private AI for homes and communities: chat, voice, meeting notes, a shared memory and a coding agent, running on one computer you own. Your data stays home.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Dilby Early Access</title>
+<title>Dilby · AI that stays at home</title>
 <style>
 /* Outfit (SIL Open Font License, fonts/OFL-Outfit.txt), served from this site so no request goes to Google. */
 @font-face { font-family: "Outfit"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/outfit-normal-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Outfit"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/outfit-normal-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
-  /* Block Party: Dilby's brand. Sunshine, pink and electric blue on white, like a street-party poster. */
+  /* Block Party: sunshine, pink and electric blue on white, like a street-party poster. */
   --bg: #ffffff;
-  --bg-2: #f5f6ff;
+  --bg-2: #f4f5ff;
   --surface: #ffffff;
+  --ink: #14142b;
   --text: #14142b;
   --text-2: #45466a;
   --text-3: #5d5f80;
-  --line: #dfe2f3;
-  --accent: #3b5bff;
-  --accent-soft: #eef0ff;
-  --accent-ink: #ffffff;
+  --line: #e1e4f5;
+  --blue: #3b5bff;
+  --blue-soft: #eceffe;
   --sun: #ffd23f;
   --pink: #ff6fa5;
-  --glow: rgba(59, 91, 255, .10);
+  --on-blue: #ffffff;
+  --mark-ink: #14142b;
   --ok: #0f7552;
   --danger: #cc2a44;
-  --font-sans: "Outfit", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Outfit", "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-  --measure: 62ch;
-  --r: 14px;
+  --font: "Outfit", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --r: 18px;
+  --wrap: 1180px;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     color-scheme: dark;
-    --bg: #111226;
-    --bg-2: #15172e;
-    --surface: #191b35;
+    --bg: #101124;
+    --bg-2: #16182f;
+    --surface: #1a1c37;
     --text: #f3f3ff;
-    --text-2: #c4c6ea;
-    --text-3: #9da0c8;
-    --line: #2f3360;
-    --accent: #8fa2ff;
-    --accent-soft: #22254a;
-    --accent-ink: #0c1033;
-    --glow: rgba(143, 162, 255, .12);
+    --text-2: #c7c9ec;
+    --text-3: #a0a3cb;
+    --line: #2c3060;
+    --blue: #8fa2ff;
+    --blue-soft: #23264d;
+    --on-blue: #0c1033;
+    --mark-ink: #f3f3ff;
     --ok: #69d8a4;
     --danger: #ff8a9a;
   }
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #111226;
-  --bg-2: #15172e;
-  --surface: #191b35;
-  --text: #f3f3ff;
-  --text-2: #c4c6ea;
-  --text-3: #9da0c8;
-  --line: #2f3360;
-  --accent: #8fa2ff;
-  --accent-soft: #22254a;
-  --accent-ink: #0c1033;
-  --glow: rgba(143, 162, 255, .12);
-  --ok: #69d8a4;
-  --danger: #ff8a9a;
-}
-
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { background: var(--bg); color: var(--text); font: 16px/1.6 var(--font-sans); padding-inline: 20px; }
-.wrap { max-width: 1080px; margin-inline: auto; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.1; text-wrap: balance; margin: 0; letter-spacing: -.02em; }
-h1 { font-size: clamp(2.3rem, 5.6vw, 4rem); }
-h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
-h3 { font-size: 1.2rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 var(--font); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+a { color: var(--blue); }
+img, svg { display: block; }
+h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -0.02em; font-weight: 800; text-wrap: balance; }
 p { margin: 0; }
-a { color: var(--accent); }
-.eyebrow { font: 600 .74rem/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
-.lede { color: var(--text-2); font-size: 1.15rem; max-width: var(--measure); }
-.muted { color: var(--text-2); }
-section { padding-block: clamp(44px, 6vw, 72px); border-top: 1px solid var(--line); }
-.section-head { display: grid; gap: 14px; margin-bottom: 40px; max-width: 720px; }
-.badge { display: inline-flex; align-items: center; gap: 6px; font: 600 .7rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-3); white-space: nowrap; }
-.badge.soon { border-color: var(--accent); color: var(--accent); }
-.spec { font: .85rem/1.5 var(--font-mono); color: var(--text-3); }
+.wrap { width: min(var(--wrap), 100% - 48px); margin-inline: auto; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 12px; border-radius: 8px; z-index: 10; }
+.skip:focus { left: 8px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
 
-/* Top bar */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
-.brand { display: flex; align-items: center; gap: 10px; font: 700 1.35rem/1 var(--font-display); color: var(--text); text-decoration: none; }
-.brand svg { width: 34px; height: 34px; }
-.top nav { display: flex; gap: 22px; align-items: center; font-size: .92rem; }
-.top nav a:not(.btn) { color: var(--text-2); text-decoration: none; }
-.top nav a:not(.btn):hover { color: var(--text); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 1rem/1 var(--font-sans); padding: 14px 20px; border-radius: 10px; border: 1px solid transparent; text-decoration: none; cursor: pointer; }
-.btn-primary { background: var(--accent); color: var(--accent-ink); }
-.btn-primary:hover { filter: brightness(1.06); }
-.btn[disabled] { opacity: .7; cursor: progress; }
-.btn-ghost { border-color: var(--line); color: var(--text); background: transparent; }
-.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.top .btn { padding: 10px 14px; font-size: .9rem; }
-@media (max-width: 760px) { .top nav a:not(.btn) { display: none; } }
+/* ---------- Bits ---------- */
+.eyebrow { font: 700 .78rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--blue); }
+.lede { font-size: 1.2rem; line-height: 1.55; color: var(--text-2); max-width: 60ch; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 600 1rem/1 var(--font); text-decoration: none; border: 0; cursor: pointer; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--blue); color: var(--on-blue); box-shadow: 0 6px 18px -8px rgba(59, 91, 255, .7); }
+.btn-primary:hover { background: color-mix(in oklab, var(--blue) 88%, var(--ink)); }
+.btn-ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 2px var(--line); }
+.btn-ghost:hover { box-shadow: inset 0 0 0 2px var(--blue); color: var(--blue); }
+.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-weight: 600; font-size: 1.02rem; }
+.mark { flex: none; }
+.acro { font-size: clamp(1.15rem, 2.2vw, 1.5rem); font-weight: 400; color: var(--text-2); letter-spacing: -0.01em; }
+.acro b { color: var(--blue); font-weight: 700; }
+section { padding: clamp(64px, 9vw, 120px) 0; }
+.head { display: grid; gap: 16px; margin-bottom: clamp(32px, 5vw, 56px); max-width: 760px; }
+.head h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); }
+.center { text-align: center; margin-inline: auto; justify-items: center; }
+.alt { background: var(--bg-2); }
 
-/* Hero */
-.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding-block: 40px 80px; }
-.hero-copy { display: grid; gap: 22px; }
-.prompt { font: .85rem/1.4 var(--font-mono); color: var(--text-3); }
-.prompt b { color: var(--accent); font-weight: 600; }
+/* ---------- Header ---------- */
+.top { position: sticky; top: 0; z-index: 5; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.top.scrolled { border-bottom-color: var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 24px; height: 72px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 1.45rem; letter-spacing: -0.03em; }
+.top nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.top nav a:not(.btn) { color: var(--text-2); text-decoration: none; font-weight: 500; padding: 10px 12px; border-radius: 999px; }
+.top nav a:not(.btn):hover { color: var(--text); background: var(--bg-2); }
+.top nav .btn { min-height: 42px; margin-left: 8px; }
+@media (max-width: 860px) { .top nav a:not(.btn) { display: none; } }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); min-height: min(820px, calc(100svh - 72px)); }
+.hero-copy { display: grid; align-content: center; gap: 26px; padding: 56px clamp(24px, 5vw, 72px) 56px max(24px, calc((100vw - var(--wrap)) / 2)); }
+.hero h1 { font-size: clamp(3rem, 7.2vw, 5.6rem); letter-spacing: -0.045em; line-height: .98; }
+.hero h1 .hl { position: relative; white-space: nowrap; }
+.hero h1 .hl::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: .06em; height: .2em; background: var(--sun); border-radius: 999px; z-index: -1; }
+.hero .lede { font-size: 1.25rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; margin: 0; list-style: none; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
-.fine { font-size: .85rem; color: var(--text-3); }
-@media (max-width: 880px) { .hero { grid-template-columns: 1fr; padding-block: 24px 56px; } }
-
-/* The room: devices around one Dilby */
-.room { margin: 0; position: relative; background: radial-gradient(60% 60% at 50% 50%, var(--glow), transparent 70%), var(--bg-2); border: 1px solid var(--line); border-radius: 20px; padding: 22px; display: grid; gap: 16px; }
-.room svg.map { width: 100%; height: auto; display: block; }
-.map text { font: 600 12px var(--font-mono); fill: var(--text-2); }
-.map .wire { stroke: var(--text-3); stroke-opacity: .5; stroke-width: 1.5; stroke-dasharray: 3 5; fill: none; }
-.map .pulse { stroke: var(--accent); stroke-width: 2; fill: none; stroke-dasharray: 6 200; animation: flow 3.2s linear infinite; }
-.map .dev { fill: var(--surface); stroke: var(--text-3); stroke-width: 1.5; }
-.map .dev-ink { stroke: var(--text-2); stroke-width: 2; fill: none; stroke-linecap: round; }
-@keyframes flow { from { stroke-dashoffset: 206; } to { stroke-dashoffset: 0; } }
-.chat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 10px; font-size: .92rem; }
-.chat .who { font: 600 .72rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
-.chat .you { justify-self: end; background: var(--accent-soft); padding: 8px 12px; border-radius: 12px 12px 4px 12px; max-width: 85%; }
-.chat .dilby { max-width: 92%; }
-.from { font: 600 .78rem var(--font-mono); color: var(--accent); white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .map .pulse { animation: none; stroke-dasharray: none; opacity: .5; } }
-
-/* Proof points */
-.proof { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; color: var(--text-2); font-size: .92rem; }
-.proof li { display: inline-flex; align-items: center; gap: 8px; }
-.proof svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
-
-/* Cards: features, places */
-.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-.cards > div { display: grid; gap: 8px; align-content: start; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
-.cards svg { width: 26px; height: 26px; color: var(--accent); }
-.cards p { color: var(--text-2); }
-.cards .badge { justify-self: start; margin-top: 4px; }
-@media (max-width: 960px) { .cards { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
-
-/* Cost */
-.cost { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-.cost .section-head p + p { color: var(--text-2); max-width: var(--measure); }
-.meter { background: var(--surface); border: 1px solid var(--accent); box-shadow: 0 0 0 4px var(--glow); border-radius: 20px; padding: 28px; display: grid; gap: 18px; }
-.meter .big { font: 600 clamp(3.4rem, 8vw, 5rem)/1 var(--font-display); letter-spacing: -.02em; }
-.meter .big small { display: block; font: 400 1.05rem/1.4 var(--font-sans); color: var(--text-2); letter-spacing: 0; margin-top: 8px; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; padding-top: 18px; border-top: 1px solid var(--line); }
-.stats div { display: grid; gap: 4px; align-content: start; }
-.stats dt { font: 600 1.15rem/1.2 var(--font-display); }
-.stats dd { margin: 0; color: var(--text-2); font-size: .88rem; }
-@media (max-width: 860px) { .cost { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
-
-/* Privacy */
-.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.pillars div { display: grid; gap: 8px; align-content: start; }
-.pillars p { color: var(--text-2); }
-@media (max-width: 960px) { .pillars { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .pillars { grid-template-columns: 1fr; } }
-
-/* Split layouts: meeting notes, shared memory, tinkerers */
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-.split .section-head { margin: 0; }
-.split .rules { margin-top: 10px; }
-@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
-.rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
-.rules li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; }
-.rules svg { width: 20px; height: 20px; color: var(--accent); margin-top: 3px; }
-.rules b { display: block; }
-.rules span { color: var(--text-2); }
-
-/* Meeting note */
-.note { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 16px; }
-.note-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; }
-.note-head b { font: 600 1.15rem/1.2 var(--font-display); }
-.note-head span { font: .78rem/1.3 var(--font-mono); color: var(--text-3); }
-.transcript { font: .82rem/1.55 var(--font-mono); color: var(--text-2); border-left: 2px solid var(--line); padding-left: 12px; display: grid; gap: 4px; }
-.transcript time { color: var(--text-3); margin-right: 8px; }
-.steer { border: 1px dashed var(--accent); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; }
-.steer span { font: 600 .7rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-.summary { display: grid; gap: 10px; font-size: .92rem; }
-.summary h4 { margin: 0; font: 600 .72rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
-.summary ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
-
-/* Shared memory */
-.flow { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 14px; }
-.person { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
-.avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: 700 .85rem var(--font-sans); color: var(--accent-ink); background: var(--accent); }
-.avatar.b { background: var(--pink); color: #14142b; }
-.bubble { background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: .92rem; }
-.fact { display: flex; align-items: center; gap: 10px; margin-left: 48px; padding: 8px 12px; border: 1px dashed var(--accent); border-radius: 10px; font: .82rem/1.4 var(--font-mono); color: var(--text-2); }
-.fact b { color: var(--accent); font-weight: 600; }
-
-/* A day with Dilby */
-.scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.scene { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 10px; align-content: start; }
-.scene .when { font: .78rem/1.3 var(--font-mono); color: var(--text-3); }
-.scene time { color: var(--accent); font-weight: 600; margin-right: 6px; font-variant-numeric: tabular-nums; }
-.scene .ask { justify-self: end; background: var(--accent-soft); padding: 8px 12px; border-radius: 12px 12px 4px 12px; font-size: .94rem; }
-.scene .reply { font-size: .94rem; color: var(--text); }
-.scene code { font-family: var(--font-mono); font-size: .86em; }
-.scene.code .ask { justify-self: stretch; font-family: var(--font-mono); font-size: .84rem; }
-.tag { justify-self: start; font: 600 .7rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding: 6px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-3); }
-.tag.hl { border-color: var(--accent); color: var(--accent); }
-.tag.lock { border-color: var(--text-3); color: var(--text-2); }
-@media (max-width: 960px) { .scenes { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .scenes { grid-template-columns: 1fr; } }
-
-/* Add-ons table */
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
-th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
-thead th { font: 600 .72rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
-tbody th { font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; white-space: nowrap; }
-tbody tr:last-child > * { border-bottom: 0; }
-thead th .dl { float: right; }
-td ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; color: var(--text-2); }
-td li { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: baseline; }
-td li b { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
-@media (max-width: 640px) {
-  table, tbody, tr, th, td { display: block; }
-  thead { display: none; }
-  tbody tr { padding: 14px 18px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
-  tbody tr:last-child { border-bottom: 0; }
-  tbody th, td { padding: 0; border: 0; }
-  td ul { gap: 10px; }
-  td li { gap: 12px; }
+.news { display: inline-flex; align-items: center; gap: 12px; color: var(--text-2); font-size: 1.05rem; text-decoration: none; }
+.news::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 0 rgba(255, 111, 165, .5); animation: ping 2.4s ease-out infinite; }
+.news b { color: var(--text); font-weight: 700; }
+.news:hover b { color: var(--blue); }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255, 111, 165, .5); } 70%, 100% { box-shadow: 0 0 0 10px rgba(255, 111, 165, 0); } }
+.hero-art { position: relative; background: var(--bg-2); border-left: 1px solid var(--line); overflow: hidden; min-height: 420px; }
+.hero-art .icon { position: absolute; width: min(68%, 400px); left: 50%; top: 40%; translate: -50% -50%; filter: drop-shadow(0 30px 40px rgba(20, 20, 43, .14)); animation: bob 7s ease-in-out infinite; }
+.shape { position: absolute; animation: float 9s ease-in-out infinite; }
+.s1 { width: 15%; aspect-ratio: 1; left: 10%; bottom: 20%; background: var(--blue); border-radius: 16%; animation-delay: -1s; }
+.s2 { width: 15%; aspect-ratio: 1; left: 38%; bottom: 18%; background: var(--sun); border-radius: 50%; animation-delay: -3s; }
+.s3 { width: 24%; aspect-ratio: 3.4; right: 8%; bottom: 31%; background: var(--pink); border-radius: 999px; animation-delay: -5s; }
+.s4 { width: 7%; aspect-ratio: .3; right: 16%; bottom: 7%; background: var(--ink); border-radius: 12px; animation-delay: -2s; }
+.s5 { width: 10%; aspect-ratio: 1; left: 13%; bottom: 6%; background: var(--pink); border-radius: 50%; animation-delay: -6s; }
+.s6 { width: 20%; aspect-ratio: 1; left: 38%; bottom: -5%; background: var(--sun); border-radius: 18%; rotate: 12deg; animation-delay: -4s; }
+.s7 { width: 6%; aspect-ratio: 1; right: 3%; bottom: 3%; background: var(--blue); border-radius: 50%; animation-delay: -7s; }
+@media (prefers-color-scheme: dark) { .s4 { background: #f3f3ff; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-1.5deg); } }
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-copy { padding: 48px 24px; }
+  .hero-art { min-height: 380px; border-left: 0; border-top: 1px solid var(--line); }
+  .hero-art .icon { width: 230px; top: 42%; }
+}
+@media (max-width: 560px) {
+  .hero-art { min-height: 300px; }
+  .hero-art .icon { width: 150px; top: 36%; }
+  .hero-art .shape { scale: .6; }
 }
 
-/* Steps */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; list-style: none; padding: 0; margin: 0; }
-.steps li { display: grid; gap: 10px; align-content: start; padding-top: 18px; border-top: 2px solid var(--text); }
-.steps li::before { counter-increment: step; content: counter(step, decimal-leading-zero); font: 600 .8rem/1 var(--font-mono); color: var(--accent); }
-.steps p { color: var(--text-2); }
-@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+/* ---------- Home: the boundary diagram ---------- */
+.home-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.house { width: 100%; height: auto; }
+.house .wall { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.house .fill { fill: var(--bg); }
+.house .dev { fill: var(--surface); stroke: var(--text-3); stroke-width: 2.5; }
+.house .wire { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 9; animation: flow 1.4s linear infinite; }
+.house .out { fill: none; stroke: var(--text-3); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 9; opacity: .55; }
+.house .stop { fill: var(--danger); }
+.house text { font: 600 15px var(--font); fill: var(--text-2); }
+.house .cloud { fill: var(--bg-2); stroke: var(--line); stroke-width: 2; }
+.house .cloud-t { font: 600 13px var(--mono); fill: var(--text-3); letter-spacing: .04em; }
+@media (prefers-color-scheme: dark) { .house .wall { stroke: #f3f3ff; } }
+@keyframes flow { to { stroke-dashoffset: -22; } }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.fact { background: var(--bg-2); border-radius: var(--r); padding: 18px; display: grid; gap: 4px; }
+.fact b { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; }
+.fact span { color: var(--text-2); font-size: .95rem; line-height: 1.4; }
+@media (max-width: 900px) { .home-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .facts { grid-template-columns: 1fr; } }
 
-/* For tinkerers */
-.term { background: #14142b; border: 1px solid #2f3360; border-radius: 16px; overflow: hidden; color: #f3f3ff; }
-.term-bar { display: flex; gap: 6px; padding: 12px 14px; border-bottom: 1px solid #2f3360; }
-.term-bar span { width: 10px; height: 10px; border-radius: 50%; background: #ff6fa5; }
-.term-bar span + span { background: #ffd23f; }
-.term-bar span + span + span { background: #8fa2ff; }
-.term pre { margin: 0; padding: 18px 20px; overflow-x: auto; font: .84rem/1.65 var(--font-mono); white-space: pre; }
-.term b { color: #ffd23f; font-weight: 600; }
-.term .c { color: #a3a5cc; }
+/* ---------- Features ---------- */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; display: grid; gap: 10px; align-content: start; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(20, 20, 43, .35); border-color: color-mix(in oklab, var(--blue) 35%, var(--line)); }
+.card h3 { font-size: 1.3rem; letter-spacing: -0.015em; }
+.card p { color: var(--text-2); font-size: 1rem; line-height: 1.55; }
+.glyph { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 6px; }
+.glyph svg { width: 24px; height: 24px; }
+.g-blue { background: var(--blue); color: #fff; }
+.g-sun { background: var(--sun); color: var(--ink); }
+.g-pink { background: var(--pink); color: var(--ink); }
+.g-ink { background: var(--ink); color: #fff; }
+@media (prefers-color-scheme: dark) { .g-ink { background: #f3f3ff; color: var(--ink); } .g-blue { background: #3b5bff; } }
+.tag { justify-self: start; font: 700 .68rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; background: var(--bg-2); color: var(--text-3); }
+.tag.new { background: var(--pink); color: var(--ink); }
+@media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
 
-/* Organizations */
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: grid; gap: 14px; align-content: start; }
-.panel ul { margin: 0; padding-left: 1.1em; color: var(--text-2); display: grid; gap: 6px; }
-.road li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+/* ---------- Dilby Code ---------- */
+.code-band { background: var(--ink); color: #f3f3ff; border-radius: 32px; padding: clamp(32px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; position: relative; overflow: hidden; }
+.code-band .eyebrow { color: var(--sun); }
+.code-band h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); color: #fff; }
+.code-band .lede { color: #c7c9ec; }
+.code-band ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 14px; }
+.code-band li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; color: #c7c9ec; }
+.code-band li b { color: #fff; font-weight: 600; display: block; }
+.code-band li::before { content: ""; width: 12px; height: 12px; margin-top: 7px; border-radius: 4px; background: var(--sun); }
+.code-band li:nth-child(2)::before { background: var(--pink); border-radius: 50%; }
+.code-band li:nth-child(3)::before { background: #8fa2ff; }
+.code-band li:nth-child(4)::before { background: #fff; border-radius: 50%; }
+.term { background: #0b0b1c; border: 1px solid #2c2e55; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); }
+.term-bar { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1px solid #22244a; }
+.term-bar span { width: 11px; height: 11px; border-radius: 50%; background: #34365e; }
+.term-bar span:nth-child(1) { background: var(--pink); } .term-bar span:nth-child(2) { background: var(--sun); } .term-bar span:nth-child(3) { background: #3b5bff; }
+.term pre { margin: 0; padding: 18px 20px 22px; font: 400 .9rem/1.65 var(--mono); color: #e8e9ff; white-space: pre-wrap; word-break: break-word; }
+.term .c { color: #8c8fbd; } .term .p { color: var(--sun); } .term .ok { color: #69d8a4; } .term .t { color: #8fa2ff; }
+.cursor { display: inline-block; width: .6em; height: 1.1em; vertical-align: -0.2em; background: var(--sun); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (max-width: 900px) { .code-band { grid-template-columns: 1fr; } }
+
+/* ---------- Privacy ---------- */
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.pillar { padding: 26px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); display: grid; gap: 10px; align-content: start; }
+.pillar h3 { font-size: 1.2rem; }
+.pillar p { color: var(--text-2); font-size: .98rem; }
+.pillar .spec { font: 600 .72rem/1.4 var(--mono); letter-spacing: .04em; color: var(--text-3); text-transform: uppercase; margin-top: 4px; }
+.pillar .bar { width: 44px; height: 8px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18); }
+@media (max-width: 1000px) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pillars { grid-template-columns: 1fr; } }
+
+/* ---------- Cost ---------- */
+.cost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.meter { background: var(--sun); color: var(--ink); border-radius: 28px; padding: clamp(28px, 4vw, 44px); display: grid; gap: 20px; }
+.meter .big { font-size: clamp(3.5rem, 8vw, 5.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: .9; }
+.meter .big small { display: block; font-size: 1.05rem; font-weight: 600; letter-spacing: 0; margin-top: 10px; }
+.meter dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.meter dl div { background: rgba(255, 255, 255, .55); border-radius: 14px; padding: 14px; }
+.meter dt { font-weight: 800; font-size: 1.15rem; }
+.meter dd { margin: 4px 0 0; font-size: .88rem; line-height: 1.4; color: #3a3b5c; }
+.meter .spec { font-size: .8rem; color: #4a4b6c; }
+@media (max-width: 900px) { .cost { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .meter dl { grid-template-columns: 1fr; } }
+
+/* ---------- A day with Dilby ---------- */
+.scenes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.scene { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; display: grid; gap: 12px; align-content: start; border-top: 6px solid var(--c, var(--blue)); }
+.scene .when { font: 600 .8rem/1.3 var(--mono); color: var(--text-3); }
+.scene .when time { color: var(--text); font-weight: 700; margin-right: 6px; }
+.scene .ask { background: var(--bg-2); border-radius: 14px 14px 14px 4px; padding: 11px 14px; font-weight: 500; }
+.scene .reply { color: var(--text-2); font-size: .98rem; }
+.from { color: var(--blue); font-weight: 600; white-space: nowrap; }
+.scene code { font: .88em var(--mono); }
+@media (max-width: 960px) { .scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .scenes { grid-template-columns: 1fr; } }
+
+/* ---------- Shared memory ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.flow { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 24px; }
+.person { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--pink); color: var(--ink); }
+.avatar.b { background: var(--sun); }
+.bubble { background: var(--bg-2); border-radius: 4px 16px 16px 16px; padding: 12px 14px; }
+.learned { margin-left: 52px; font: 600 .8rem/1.4 var(--mono); color: var(--text-3); display: flex; gap: 8px; align-items: center; }
+.learned::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--blue); }
+.rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+.rules li { display: grid; grid-template-columns: 14px 1fr; gap: 14px; }
+.rules li::before { content: ""; width: 14px; height: 14px; border-radius: 4px; margin-top: 6px; background: var(--c, var(--blue)); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--c, var(--blue)) 65%, #000); }
+.rules b { display: block; font-weight: 700; }
+.rules span { color: var(--text-2); }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+/* ---------- Extras ---------- */
+.extras { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.extra { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: grid; gap: 10px; align-content: start; }
+.extra h3 { font-size: 1.1rem; }
+.extra ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.extra li { font-size: .92rem; color: var(--text-2); line-height: 1.4; }
+.extra li b { display: block; font: 700 .78rem/1.3 var(--mono); color: var(--text); }
+.est { color: var(--text-3); font-size: .82rem; line-height: 1.4; margin-top: 2px; }
+@media (max-width: 1080px) { .extras { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .extras { grid-template-columns: 1fr; } }
+
+/* ---------- Organizations ---------- */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 28px; }
+.panel h3 { font-size: 1.25rem; margin-bottom: 14px; }
+.panel ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.panel li { display: flex; gap: 10px; align-items: baseline; color: var(--text-2); }
+.panel li::before { content: "✓"; color: var(--ok); font-weight: 800; }
+.panel.road li::before { content: "→"; color: var(--blue); }
+.soon { margin-left: auto; font: 700 .66rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); background: var(--bg-2); padding: 5px 8px; border-radius: 999px; white-space: nowrap; }
 @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
 
-/* Form */
-.signup { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
-form { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: grid; gap: 16px; }
+/* ---------- Steps ---------- */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: s; }
+.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 28px; display: grid; gap: 10px; align-content: start; }
+.steps li::before { content: counter(s); width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; background: var(--c); color: var(--ink); }
+.steps h3 { font-size: 1.2rem; }
+.steps p { color: var(--text-2); }
+@media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
+
+/* ---------- Early access ---------- */
+.signup { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 64px); align-items: start; background: var(--blue); color: #fff; border-radius: 32px; padding: clamp(28px, 5vw, 64px); }
+.signup .eyebrow { color: var(--sun); }
+.signup h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); color: #fff; }
+.signup .lede { color: #e6e9ff; }
+.fine { font-size: .9rem; color: #d5dbff; }
+@media (prefers-color-scheme: dark) { .signup { background: #2a3cb8; } }
+form { background: var(--surface); color: var(--text); border-radius: 22px; padding: 26px; display: grid; gap: 16px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .field { display: grid; gap: 6px; }
-.field label, fieldset legend { font-weight: 600; font-size: .92rem; }
-input, select, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; width: 100%; }
-textarea { resize: vertical; min-height: 84px; }
+label, legend { font-weight: 600; font-size: .95rem; }
+input, select, textarea { font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 13px; width: 100%; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px color-mix(in oklab, var(--blue) 20%, transparent); }
+textarea { min-height: 92px; resize: vertical; }
 fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
-fieldset legend { padding: 0; margin-bottom: 8px; }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .choice { position: relative; }
 .choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-.choice span { display: inline-block; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: .92rem; }
-.choice input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--text); font-weight: 600; }
-.choice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.err { color: var(--danger); font-size: .9rem; margin: 0; }
-.done { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--accent); border-radius: 18px; padding: 26px; }
-@media (max-width: 860px) { .signup { grid-template-columns: 1fr; } .row2 { grid-template-columns: 1fr; } }
+.choice span { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line); font-weight: 500; }
+.choice input:checked + span { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); font-weight: 600; }
+.choice input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+.err { color: var(--danger); font-weight: 600; }
+.done { background: var(--surface); color: var(--text); border-radius: 22px; padding: 32px; display: grid; gap: 8px; }
+.done .eyebrow { color: var(--blue); }
+.muted { color: var(--text-2); }
+@media (max-width: 900px) { .signup { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
 
-/* FAQ */
-.faq { display: grid; gap: 0; max-width: 780px; }
-details { border-bottom: 1px solid var(--line); padding-block: 18px; }
-summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+/* ---------- FAQ ---------- */
+.faq { display: grid; gap: 12px; max-width: 860px; margin-inline: auto; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 4px 22px; }
+summary { cursor: pointer; list-style: none; font-weight: 700; font-size: 1.08rem; padding: 16px 0; display: flex; justify-content: space-between; gap: 16px; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; font-family: var(--font-mono); color: var(--accent); }
-details[open] summary::after { content: "–"; }
-details p { color: var(--text-2); margin-top: 10px; max-width: var(--measure); }
-footer { border-top: 1px solid var(--line); padding-block: 32px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--text-3); font-size: .88rem; }
+summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--blue); transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { color: var(--text-2); padding-bottom: 18px; }
+
+/* ---------- Footer ---------- */
+footer { border-top: 1px solid var(--line); padding: 40px 0 56px; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; justify-content: space-between; color: var(--text-3); font-size: .95rem; }
+footer .brand { font-size: 1.15rem; }
+.dots { display: flex; gap: 8px; }
+.dots i { width: 12px; height: 12px; border-radius: 3px; background: var(--blue); }
+.dots i:nth-child(2) { background: var(--sun); border-radius: 50%; } .dots i:nth-child(3) { background: var(--pink); width: 24px; border-radius: 999px; } .dots i:nth-child(4) { background: var(--ink); width: 5px; }
+@media (prefers-color-scheme: dark) { .dots i:nth-child(4) { background: #f3f3ff; } }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="#top" aria-label="Dilby home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#ffd23f"/><circle cx="26" cy="40" r="13" fill="#ff6fa5"/><path d="M26 27A13 13 0 0 1 39 40H26Z" fill="#14142b"/><rect x="39" y="10" width="8" height="43" rx="1" fill="#3b5bff"/></svg>
+<header class="top" id="top-bar">
+  <div class="wrap">
+    <a class="brand" href="#main" aria-label="Dilby home">
+      <svg class="mark" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffd23f"/><circle cx="26" cy="40" r="13" fill="#ff6fa5"/><path d="M26 27A13 13 0 0 1 39 40H26Z" fill="#14142b"/><rect x="39" y="10" width="8" height="43" rx="1.5" fill="#3b5bff"/></svg>
       Dilby
     </a>
     <nav aria-label="Page sections">
       <a href="#features">Features</a>
-      <a href="#notes">Meeting notes</a>
+      <a href="#code">Dilby Code</a>
       <a href="#privacy">Privacy</a>
       <a href="#orgs">Organizations</a>
       <a href="#faq">FAQ</a>
-      <a class="btn btn-primary" href="#access">Request early access</a>
+      <a class="btn btn-primary" href="#access">Get early access</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main id="top">
-    <div class="hero">
-      <div class="hero-copy">
-        <p class="prompt"><b>dilby&gt;</b> distributed intelligence living beside you</p>
-        <h1>The benefits of frontier AI, for the cost of electricity.</h1>
-        <p class="lede">Chat, voice conversations, meeting notes, a coding agent and a memory everyone shares, all running on one computer you own. With privacy no cloud AI can match: nothing you type, say or record reaches OpenAI, Anthropic, Meta, Google, or us.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#access">Request early access</a>
-          <a class="btn btn-ghost" href="#features">See what it does</a>
-        </div>
-        <ul class="proof" aria-label="At a glance">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Runs on your own PC</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>About 2¢ of power per 1,000 replies</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20.8 11.6 12.4 20a2 2 0 0 1-2.8 0L4 14.4a2 2 0 0 1 0-2.8L12.4 3.2A2 2 0 0 1 13.8 2.6H19a2 2 0 0 1 2 2v5.6a2 2 0 0 1-.2 1.4Z"/><circle cx="16.5" cy="7.5" r="1.2"/></svg>Free for personal and community use</li>
-        </ul>
+<main id="main">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Private AI for homes and communities</p>
+      <h1>AI that stays <span class="hl">at home.</span></h1>
+      <p class="acro" aria-label="Dilby: Distributed Intelligence Living Beside You"><b>D</b>istributed <b>I</b>ntelligence <b>L</b>iving <b>B</b>eside <b>Y</b>ou</p>
+      <p class="lede">Chat, voice, meeting notes, a memory your household shares and a coding agent, all running on one computer you own. Nothing you type, say or record leaves the house.</p>
+      <ul class="chips" aria-label="At a glance">
+        <li class="chip">Runs locally</li>
+        <li class="chip">No subscription</li>
+        <li class="chip">Your data stays home</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#access">Get early access</a>
+        <a class="btn btn-ghost" href="#features">See what it does</a>
       </div>
-
-      <figure class="room" aria-label="Three devices on one network sharing one Dilby">
-        <svg class="map" viewBox="0 0 440 210" role="img" aria-labelledby="map-t">
-          <title id="map-t">A laptop, a phone and an office PC connect to one Dilby on the local network</title>
-          <path class="wire" d="M92 58 C150 58 170 105 220 105"/>
-          <path class="wire" d="M92 160 C150 160 170 105 220 105"/>
-          <path class="wire" d="M348 105 L262 105"/>
-          <path class="pulse" d="M92 58 C150 58 170 105 220 105"/>
-          <path class="pulse" d="M348 105 L262 105" style="animation-delay:-1.4s"/>
-          <path class="pulse" d="M92 160 C150 160 170 105 220 105" style="animation-delay:-2.3s"/>
-          <!-- laptop -->
-          <rect class="dev" x="36" y="34" width="56" height="36" rx="4"/><path class="dev-ink" d="M28 74h72"/>
-          <text x="64" y="94" text-anchor="middle">Sam's laptop</text>
-          <!-- phone -->
-          <rect class="dev" x="52" y="134" width="26" height="46" rx="5"/><path class="dev-ink" d="M61 174h8"/>
-          <text x="65" y="198" text-anchor="middle">Priya's phone</text>
-          <!-- desktop -->
-          <rect class="dev" x="348" y="82" width="62" height="40" rx="4"/><path class="dev-ink" d="M379 122v10M366 134h26"/>
-          <text x="379" y="154" text-anchor="middle">Office PC</text>
-          <!-- Dilby: the Block Party mark -->
-          <g transform="translate(213 78) scale(.875)">
-            <rect width="64" height="64" rx="12" fill="#ffd23f"/>
-            <circle cx="26" cy="40" r="13" fill="#ff6fa5"/>
-            <path d="M26 27A13 13 0 0 1 39 40H26Z" fill="#14142b"/>
-            <rect x="39" y="10" width="8" height="43" rx="1" fill="#3b5bff"/>
-          </g>
-          <text x="241" y="156" text-anchor="middle">Dilby · one GPU</text>
-        </svg>
-        <div class="chat" aria-label="Example conversation">
-          <span class="who">Priya, on the phone</span>
-          <p class="you">Is everything set for Saturday's fundraiser?</p>
-          <p class="dilby">Nearly. The hall is booked from 4 pm <span class="from">(from Sam)</span>, but there are only 40 folding chairs, so ask about borrowing more <span class="from">(from Jordan)</span>.</p>
-        </div>
-      </figure>
+      <a class="news" href="#code"><span>Now featuring <b>Dilby Code</b>, an offline coding agent</span></a>
     </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="icon" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#ffd23f"/><circle cx="26" cy="40" r="13" fill="#ff6fa5"/><path d="M26 27A13 13 0 0 1 39 40H26Z" fill="#14142b"/><rect x="39" y="10" width="8" height="43" rx="1.5" fill="#3b5bff"/></svg>
+      <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span><span class="shape s4"></span><span class="shape s5"></span><span class="shape s6"></span><span class="shape s7"></span>
+    </div>
+  </div>
 
-    <section id="features" aria-labelledby="features-t">
-      <div class="section-head">
+  <section id="home" aria-labelledby="home-t">
+    <div class="wrap home-grid">
+      <svg class="house reveal" viewBox="0 0 520 420" role="img" aria-labelledby="house-t">
+        <title id="house-t">A house with Dilby inside. Phones and laptops in the house talk to Dilby; nothing crosses the wall to the cloud.</title>
+        <path class="fill" d="M40 190 L210 60 L380 190 V390 H40 Z"/>
+        <path class="wall" d="M40 190 L210 60 L380 190 V390 H40 Z"/>
+        <path class="wire" d="M110 300 C140 300 160 260 186 252"/>
+        <path class="wire" d="M310 300 C280 300 262 262 236 254"/>
+        <path class="wire" d="M210 160 V214" style="animation-delay:-.7s"/>
+        <g transform="translate(178 210) scale(1)"><rect width="64" height="64" rx="14" fill="#ffd23f"/><circle cx="26" cy="40" r="13" fill="#ff6fa5"/><path d="M26 27A13 13 0 0 1 39 40H26Z" fill="#14142b"/><rect x="39" y="10" width="8" height="43" rx="1.5" fill="#3b5bff"/></g>
+        <text x="210" y="300" text-anchor="middle">Dilby</text>
+        <rect class="dev" x="74" y="284" width="44" height="30" rx="4"/><path class="dev" d="M66 318h60" style="fill:none"/>
+        <text x="96" y="344" text-anchor="middle">Laptop</text>
+        <rect class="dev" x="300" y="276" width="22" height="40" rx="5"/>
+        <text x="311" y="344" text-anchor="middle">Phone</text>
+        <rect class="dev" x="192" y="116" width="36" height="44" rx="6"/>
+        <text x="210" y="106" text-anchor="middle">Tablet</text>
+        <path class="out" d="M380 250 H438"/>
+        <circle class="stop" cx="392" cy="250" r="7"/>
+        <path d="M388 246l8 8M396 246l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="cloud" d="M432 222 a22 22 0 0 1 40 -8 a18 18 0 0 1 30 14 a16 16 0 0 1 -4 32 h-64 a19 19 0 0 1 -2 -38 z"/>
+        <text class="cloud-t" x="468" y="292" text-anchor="middle">THE CLOUD</text>
+      </svg>
+      <div class="reveal">
+        <div class="head" style="margin-bottom:0">
+          <p class="eyebrow">Why Dilby</p>
+          <h2 id="home-t">Everything happens inside your walls.</h2>
+          <p class="lede">Cloud AI sends your words to someone else's computer. Dilby runs on yours: the model, speech recognition and voices all work on your own hardware, and everyone in the house or group signs in to the same one.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>0</b><span>chats, recordings or memories sent to the cloud</span></div>
+          <div class="fact"><b>1</b><span>computer for everyone in your household or group</span></div>
+          <div class="fact"><b>≈ 2¢</b><span>of electricity for 1,000 replies</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="alt" aria-labelledby="features-t">
+    <div class="wrap">
+      <div class="head center">
         <p class="eyebrow">What you get</p>
-        <h2 id="features-t">The features of frontier AI apps, hosted entirely in-house.</h2>
-        <p class="lede">The things people pay monthly subscriptions for, running on your own graphics card and processor. No cloud account, no per-seat plan.</p>
+        <h2 id="features-t">The features you'd pay a subscription for. Hosted at home.</h2>
+        <p class="lede">Running on your own graphics card and processor. No cloud account, no per-seat plan.</p>
       </div>
-      <div class="cards">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Chat, fast or smart</h3><p>Quick answers, or switch to Smart and it thinks a hard problem through first. Attach files and search every past chat.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><h3>Voice conversations</h3><p>Tap the mic in any chat and talk, hands-free. Interrupt it mid-sentence, or go back to typing whenever you like: it's the same conversation.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg><h3>Meeting notes</h3><p>Record a meeting or upload a recording. Tell Dilby what to look for, and it writes up the summary.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg><h3>Shared memory</h3><p>Tell it something once and everyone benefits, with credit to whoever said it. What's personal stays personal.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><h3>Coding agent</h3><p>A terminal agent that reads, edits and runs code in your projects, plus APIs that other tools already speak.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M3.5 12h17M12 3.25c2.3 2.5 3.5 5.4 3.5 8.75s-1.2 6.25-3.5 8.75c-2.3-2.5-3.5-5.4-3.5-8.75S9.7 5.75 12 3.25Z"/></svg><h3>Web search, if you want it</h3><p>Off until the host allows it, then switched on chat by chat. Otherwise Dilby answers from what it knows.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg><h3>Wikipedia, offline</h3><p>Read it in Dilby's Library, and Dilby looks things up there with no internet at all.</p><span class="badge">Optional download</span></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg><h3>Maps and directions</h3><p>Street maps, addresses and turn-by-turn directions for your area, worked out on your own computer. Ask how long the drive is, and the route opens on the map.</p><span class="badge">Optional download</span></div>
+      <div class="grid">
+        <div class="card reveal"><span class="glyph g-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><h3>Chat, fast or smart</h3><p>Quick answers, or switch to Smart and it thinks a hard problem through first. Attach files and search every past chat.</p></div>
+        <div class="card reveal"><span class="glyph g-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><h3>Talk it through</h3><p>Dilby Echo is a hands-free voice conversation: interrupt it mid-sentence, or go back to typing in the same chat. Or dictate into the message box.</p></div>
+        <div class="card reveal"><span class="glyph g-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg></span><h3>Meeting notes</h3><p>Record a meeting or upload a recording. Tell Dilby what to look for, and it writes up the summary.</p></div>
+        <div class="card reveal"><span class="glyph g-ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg></span><h3>Shared memory</h3><p>Tell it something once and everyone benefits, with credit to whoever said it. What's personal stays personal.</p></div>
+        <div class="card reveal"><span class="glyph g-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span><h3>Dilby Code</h3><p>A coding agent that reads, edits and runs code in your projects, and that you can follow and steer from your phone.</p><span class="tag new">New</span></div>
+        <div class="card reveal"><span class="glyph g-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg></span><h3>Wikipedia, offline</h3><p>Read it in Dilby's Library, and Dilby looks things up there with no internet at all.</p><span class="tag">Optional download</span></div>
+        <div class="card reveal"><span class="glyph g-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg></span><h3>Maps and directions</h3><p>Street maps, addresses and turn-by-turn directions for your area, worked out on your own computer.</p><span class="tag">Optional download</span></div>
+        <div class="card reveal"><span class="glyph g-ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M3.5 12h17M12 3.25c2.3 2.5 3.5 5.4 3.5 8.75s-1.2 6.25-3.5 8.75c-2.3-2.5-3.5-5.4-3.5-8.75S9.7 5.75 12 3.25Z"/></svg></span><h3>The web, only if you want it</h3><p>Dilby starts air-gapped. If the host opens it up, each chat gets a Web toggle, and only the searches and pages it looks up go out.</p></div>
+        <div class="card reveal"><span class="glyph g-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.2-7 10-4-1.8-7-5.6-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Private chats</h3><p>One tap and a conversation is never remembered or shared, not even as a fact.</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="cost" aria-labelledby="cost-t">
-      <div class="cost">
-        <div class="section-head">
-          <p class="eyebrow">The cost</p>
-          <h2 id="cost-t">At the cost of electricity.</h2>
-          <p class="lede">Cloud AI is priced per person, per month. Dilby runs on a computer you own, and a reply costs a fraction of a cent in power.</p>
-          <p>Add another person and nothing changes: same computer, same power bill. The admin panel shows the energy each reply used, so you don't have to take our word for it.</p>
-        </div>
-        <div class="meter">
-          <p class="big">≈ 2¢<small>of electricity for 1,000 replies</small></p>
-          <dl class="stats">
-            <div><dt>0.13 Wh</dt><dd>for a typical reply, less than a 10 W LED bulb uses in a minute</dd></div>
-            <div><dt>One install</dt><dd>for everyone in your household or group</dd></div>
-            <div><dt>1.4 Wh</dt><dd>for 1,000 tokens written, about 750 words</dd></div>
-          </dl>
-          <p class="spec">Measured by Dilby's own meter: median GPU energy over 16 replies on one laptop (RTX 4080 Laptop GPU), at $0.17 per kWh. Your hardware and rates will differ.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="privacy" aria-labelledby="privacy-t">
-      <div class="section-head">
-        <p class="eyebrow">Privacy</p>
-        <h2 id="privacy-t">It's all yours. That's why you can trust it.</h2>
-        <p class="lede">Trust Dilby with your family's data and your organization's, because none of it goes anywhere. Your chats, recordings and memories live on your computer, and nobody can collect, analyze or sell what never reaches them.</p>
-      </div>
-      <div class="pillars">
-        <div><h3>Nothing leaves the building</h3><p>The model, the speech recognition and the voices all run on your own hardware. No cloud inference, and no account with us.</p><p class="spec">llama.cpp · whisper.cpp · Piper</p></div>
-        <div><h3>We can't see it either</h3><p>Dilby sends us no logs, no usage data and no crash reports. We don't run a server between you and your data, so there's nothing for us to intercept.</p><p class="spec">no telemetry · no tracking</p></div>
-        <div><h3>The web is opt-in</h3><p>Dilby works fully offline. If the host allows the web, it's switched on chat by chat, and only the searches and pages Dilby looks up go out, through a search service the host picks.</p><p class="spec">per-server switch · per-chat toggle</p></div>
-        <div><h3>You decide who's in</h3><p>The host approves every account, chooses whether Dilby is open to this computer, the local network or the internet, and can see and revoke every key.</p><p class="spec">host-approved accounts · 2FA</p></div>
-      </div>
-    </section>
-
-    <section id="notes" aria-labelledby="notes-t">
-      <div class="split">
-        <div class="section-head">
-          <p class="eyebrow">Meeting notes</p>
-          <h2 id="notes-t">Meeting notes that never leave the room.</h2>
-          <p class="lede">Record a board meeting, a client call or a parent-teacher conference, or upload a recording. Dilby transcribes it on your own computer, then asks what you want from it before writing the summary.</p>
-          <ul class="rules">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.2-7 10-4-1.8-7-5.6-7-10V6z"/></svg><div><b>No data reaches OpenAI, Anthropic, Meta or Google</b><span>Not the audio, not the transcript, not the summary. Speech recognition runs on Dilby's computer, even with the internet unplugged.</span></div></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><div><b>You steer the summary</b><span>Ask for the action items for your volunteers, what the client pushed back on, or just the budget decisions.</span></div></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Yours alone</b><span>Only you can see your notes, and they never become shared memories. The audio isn't kept: once it's transcribed, only the text remains.</span></div></li>
+  <section id="code" aria-labelledby="code-t">
+    <div class="wrap">
+      <div class="code-band reveal">
+        <div style="display:grid;gap:18px">
+          <p class="eyebrow">Now featuring</p>
+          <h2 id="code-t">Dilby Code, an offline coding agent.</h2>
+          <p class="lede">The same Dilby that answers your household works in your terminal. It reads your project, makes the change, runs the tests and tells you what it did, with the model running on your own computer.</p>
+          <ul>
+            <li><div><b>Permission modes you choose</b>From plan-only to edits without asking, with allow and deny rules per project.</div></li>
+            <li><div><b>Follow along from your phone</b>Every session shows up in the web app, where you can send messages and answer approvals.</div></li>
+            <li><div><b>Speaks the APIs your tools speak</b>OpenAI- and Anthropic-compatible endpoints and an MCP server, so other apps and agents can hand Dilby work.</div></li>
+            <li><div><b>Personal and app tokens</b>Everyone gets their own token, so what Dilby learns through it is signed with their name.</div></li>
           </ul>
         </div>
-        <div class="note" role="img" aria-label="Example meeting note: a transcript, the request for the summary, and the summary">
-          <div class="note-head"><b>Fundraiser committee</b><span>42 min · transcribed on this computer</span></div>
-          <div class="transcript">
-            <p><time>12:04</time>Priya: If the hall's free on the 12th, let's lock it in.</p>
-            <p><time>12:31</time>Sam: I'll ask the caretaker about more chairs.</p>
-            <p><time>13:10</time>Jordan: And we keep tickets at fifteen dollars?</p>
-          </div>
-          <div class="steer"><span>What should the summary focus on?</span><p>Decisions, and who's doing what by when.</p></div>
-          <div class="summary">
-            <h4>Decisions</h4>
-            <ul><li>The fundraiser moves to the community hall on 12 October.</li><li>Tickets stay at $15.</li></ul>
-            <h4>Action items</h4>
-            <ul><li><b>Sam:</b> ask the caretaker about extra chairs, by Friday.</li><li><b>Priya:</b> confirm the booking and pay the deposit.</li></ul>
-          </div>
+        <div class="term" role="img" aria-label="Terminal: Dilby Code adds tests to a project and runs them">
+          <div class="term-bar"><span></span><span></span><span></span></div>
+<pre><span class="c"># in your project folder</span>
+<span class="p">$</span> dilby
+<span class="t">›</span> add tests for the date parser
+
+<span class="c">● read_file src/parser.ts</span>
+<span class="c">● write_file test/parser.test.ts</span>
+<span class="c">● run npm test</span>
+  <span class="ok">✓ 6 passed</span>
+
+Added six tests to <span class="t">parser.test.ts</span>, covering time zones and leap years. All pass.
+<span class="t">›</span> <span class="cursor"></span></pre>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="day" aria-labelledby="day-t">
-      <div class="section-head">
+  <section id="privacy" class="alt" aria-labelledby="privacy-t">
+    <div class="wrap">
+      <div class="head center">
+        <p class="eyebrow">Private by design</p>
+        <h2 id="privacy-t">It's all yours. That's why you can trust it.</h2>
+        <p class="lede">Your chats, recordings and memories live on your computer. Nobody can collect, analyze or sell what never reaches them, and that includes us.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar reveal"><span class="bar" style="background:var(--blue)"></span><h3>Nothing leaves the house</h3><p>The model, the speech recognition and the voices all run on your own hardware. No cloud inference, and no account with us.</p><p class="spec">llama.cpp · whisper.cpp · Piper · Kokoro</p></div>
+        <div class="pillar reveal"><span class="bar" style="background:var(--sun)"></span><h3>Air-gapped by default</h3><p>A new Dilby never touches the internet. The host can open it up, and then each chat chooses whether to use the web.</p><p class="spec">host switch · per-chat toggle</p></div>
+        <div class="pillar reveal"><span class="bar" style="background:var(--pink)"></span><h3>We can't see it either</h3><p>No logs, no usage data, no crash reports. There's no Dilby server between you and your data, so there's nothing for us to intercept.</p><p class="spec">no telemetry · no tracking</p></div>
+        <div class="pillar reveal"><span class="bar" style="background:var(--mark-ink)"></span><h3>You decide who's in</h3><p>The host approves every account, chooses whether Dilby is open to this computer, the home network or beyond, and can revoke any key.</p><p class="spec">host-approved accounts · 2FA</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cost" aria-labelledby="cost-t">
+    <div class="wrap cost">
+      <div class="head reveal" style="margin-bottom:0">
+        <p class="eyebrow">No subscription</p>
+        <h2 id="cost-t">It costs what the electricity costs.</h2>
+        <p class="lede">Cloud AI is priced per person, per month. Dilby runs on a computer you already own, and a reply costs a fraction of a cent in power.</p>
+        <p class="muted">Add another person and nothing changes: same computer, same power bill. The admin panel shows the energy each reply used, so you don't have to take our word for it.</p>
+      </div>
+      <div class="meter reveal">
+        <p class="big">≈ 2¢<small>of electricity for 1,000 replies</small></p>
+        <dl>
+          <div><dt>0.13 Wh</dt><dd>for a typical reply, less than an LED bulb uses in a minute</dd></div>
+          <div><dt>1 install</dt><dd>for everyone in your household or group</dd></div>
+          <div><dt>$0</dt><dd>per seat, per month, forever, for homes and communities</dd></div>
+        </dl>
+        <p class="spec">Measured by Dilby's own meter: median GPU energy over 16 replies on one laptop (RTX 4080 Laptop GPU), at $0.17 per kWh. Your hardware and rates will differ.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="day" class="alt" aria-labelledby="day-t">
+    <div class="wrap">
+      <div class="head center">
         <p class="eyebrow">A day with Dilby</p>
         <h2 id="day-t">One assistant, for everyone's day.</h2>
-        <p class="lede">At home and at work: examples of what people ask it.</p>
+        <p class="lede">At home and in the community: what people ask it.</p>
       </div>
       <div class="scenes">
-        <article class="scene">
-          <p class="when"><time>8:30</time> Priya, food bank coordinator</p>
-          <p class="ask">Draft this week's volunteer email. We need two more drivers on Saturday.</p>
-          <p class="reply">Hi all, thank you for another great week! We're two drivers short for Saturday's 9 am run. Reply to this email if you can help.</p>
-          <span class="tag">Writing</span>
-        </article>
-        <article class="scene">
-          <p class="when"><time>10:15</time> Dana, after the board meeting</p>
-          <p class="ask">From today's notes: just the budget decisions.</p>
-          <p class="reply">The board approved the new van, paid from reserves, and paused travel spending until March.</p>
-          <span class="tag lock">Meeting notes: private to Dana</span>
-        </article>
-        <article class="scene">
-          <p class="when"><time>12:15</time> Alex, on a lunch break</p>
-          <p class="ask">When is the car going in for its service?</p>
-          <p class="reply">Thursday morning <span class="from">(from Sam)</span>. Sam mentioned it on Monday.</p>
-          <span class="tag hl">Shared memory</span>
-        </article>
-        <article class="scene">
-          <p class="when"><time>16:40</time> Mia, talking to the family tablet</p>
-          <p class="ask">Why is the sky blue? Explain it like I'm ten.</p>
-          <p class="reply">Sunlight is every colour mixed together. Blue light bounces around the air the most, so blue is what reaches your eyes from every direction.</p>
-          <span class="tag hl">Voice mode</span>
-        </article>
-        <article class="scene">
-          <p class="when"><time>19:50</time> Jordan, in a private chat</p>
-          <p class="ask">How do I bring up something awkward with my manager?</p>
-          <p class="reply">Pick a quiet moment, lead with what you want to fix rather than who's at fault, and suggest one concrete next step.</p>
-          <span class="tag lock">Private: never remembered or shared</span>
-        </article>
-        <article class="scene code">
-          <p class="when"><time>23:20</time> Alex, in the terminal</p>
-          <p class="ask"><code>node dilby.ts</code> › add tests for the date parser</p>
-          <p class="reply">Added six tests to <code>parser.test.ts</code> and ran them. All pass.</p>
-          <span class="tag">Coding agent</span>
-        </article>
+        <article class="scene reveal" style="--c:var(--blue)"><p class="when"><time>7:45</time>Sam, making breakfast</p><p class="ask">Remind everyone the trash goes out tonight.</p><p class="reply">Done. I'll mention it when anyone asks what's on today <span class="from">(from Sam)</span>.</p><span class="tag">Shared memory</span></article>
+        <article class="scene reveal" style="--c:var(--sun)"><p class="when"><time>10:15</time>Dana, after the board meeting</p><p class="ask">From today's notes: just the budget decisions.</p><p class="reply">The board approved the new van, paid from reserves, and paused travel spending until March.</p><span class="tag">Meeting notes · private to Dana</span></article>
+        <article class="scene reveal" style="--c:var(--pink)"><p class="when"><time>12:15</time>Alex, on a lunch break</p><p class="ask">When is the car going in for its service?</p><p class="reply">Thursday morning <span class="from">(from Sam)</span>. Sam mentioned it on Monday.</p><span class="tag">Shared memory</span></article>
+        <article class="scene reveal" style="--c:var(--mark-ink)"><p class="when"><time>16:40</time>Mia, talking to the family tablet</p><p class="ask">Why is the sky blue? Explain it like I'm ten.</p><p class="reply">Sunlight is every color mixed together. Blue light bounces around the air the most, so blue is what reaches your eyes from every direction.</p><span class="tag">Dilby Echo</span></article>
+        <article class="scene reveal" style="--c:var(--blue)"><p class="when"><time>19:50</time>Jordan, in a private chat</p><p class="ask">How do I bring up something awkward with my manager?</p><p class="reply">Pick a quiet moment, lead with what you want to fix rather than who's at fault, and suggest one concrete next step.</p><span class="tag">Private · never remembered</span></article>
+        <article class="scene reveal" style="--c:var(--sun)"><p class="when"><time>23:20</time>Alex, in the terminal</p><p class="ask"><code>dilby</code> › add tests for the date parser</p><p class="reply">Added six tests to <code>parser.test.ts</code> and ran them. All pass.</p><span class="tag">Dilby Code</span></article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="shared" aria-labelledby="shared-t">
-      <div class="split">
-        <div class="section-head">
+  <section id="shared" aria-labelledby="shared-t">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="head">
           <p class="eyebrow">Shared memory</p>
-          <h2 id="shared-t">It remembers together, and it knows what not to share.</h2>
-          <p class="lede">Tell Dilby something once and your household or team benefits, with credit to whoever said it. What's personal stays with the person who said it.</p>
-          <div class="flow" aria-label="How a fact moves from Sam to Alex">
-            <div class="person"><span class="avatar">S</span><p class="bubble">Heads up, I've gone vegetarian. And we're nearly out of olive oil.</p></div>
-            <p class="fact"><span aria-hidden="true">↳</span><span>Dilby learned 2 facts · shared · <b>author: Sam</b></span></p>
-            <div class="person"><span class="avatar b">A</span><p class="bubble">Make a shopping list for Sunday dinner. <span class="muted">→</span> "Pasta, basil, parmesan, and olive oil, since it's running low <span class="from">(from Sam)</span>."</p></div>
-          </div>
+          <h2 id="shared-t">It remembers together, and knows what not to share.</h2>
+          <p class="lede">Tell Dilby something once and the whole household benefits, with credit to whoever said it.</p>
         </div>
-        <ul class="rules">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.2-7 10-4-1.8-7-5.6-7-10V6z"/></svg><div><b>Facts, never transcripts</b><span>Dilby shares short things it learned ("Sam is vegetarian"), not your conversations, and never your meeting notes.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Sensitive topics stay private</b><span>Health, money, relationships and anything about another person are kept for their author only.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><div><b>Every fact has an author</b><span>Each person has their own token, so everything Dilby learns is signed. Forget a fact and it disappears everywhere at once.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div><b>You can see what's shared</b><span>A Memory page lists what Dilby knows from you, with one-tap make-private and forget. Replies credit others inline, like "(from Sam)".</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/></svg><div><b>Private chats in one tap</b><span>A private conversation neither learns nor uses shared memory. Sharing can also be switched off per person, or for everyone.</span></div></li>
-        </ul>
+        <div class="flow" aria-label="How a fact moves from Sam to Alex">
+          <div class="person"><span class="avatar">S</span><p class="bubble">Heads up, I've gone vegetarian. And we're nearly out of olive oil.</p></div>
+          <p class="learned">Dilby learned 2 facts · shared · author: Sam</p>
+          <div class="person"><span class="avatar b">A</span><p class="bubble">Grocery list for Sunday dinner? <br><span class="muted">"Pasta, basil, parmesan, and olive oil, since it's running low <span class="from">(from Sam)</span>."</span></p></div>
+        </div>
       </div>
-    </section>
+      <ul class="rules reveal">
+        <li style="--c:var(--blue)"><div><b>Facts, never transcripts</b><span>Dilby shares short things it learned ("Sam is vegetarian"), not your conversations, and never your meeting notes.</span></div></li>
+        <li style="--c:var(--pink)"><div><b>Sensitive topics stay private</b><span>Health, money, relationships and anything about another person are kept for their author only.</span></div></li>
+        <li style="--c:var(--sun)"><div><b>Every fact has an author</b><span>Replies credit others inline, like "(from Sam)". Forget a fact and it disappears everywhere at once.</span></div></li>
+        <li style="--c:var(--mark-ink)"><div><b>You can see what's shared</b><span>A Memory page lists what Dilby knows from you, with one-tap make-private and forget.</span></div></li>
+      </ul>
+    </div>
+  </section>
 
-    <section id="addons" aria-labelledby="addons-t">
-      <div class="section-head">
-        <p class="eyebrow">Optional features</p>
-        <h2 id="addons-t">Pick your extras when you install.</h2>
-        <p class="lede">Choose them during setup or add them later from the admin panel. Each one downloads once, then works with no internet. The ones for your area cover the state, province or country you pick; their sizes here are for Texas.</p>
+  <section id="extras" class="alt" aria-labelledby="extras-t">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Optional extras</p>
+        <h2 id="extras-t">Pick your extras when you install.</h2>
+        <p class="lede">Each one downloads once, then works with no internet. Add or remove them any time from the admin panel.</p>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Feature</th><th scope="col">What you get <span class="dl">Download</span></th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Voice</th><td><ul><li><span>Voice mode and meeting notes: speech recognition (whisper.cpp) and a warm English voice (Piper)</span><b>650 MB</b></li><li><span>Extra voices: Alan, Lessac and Cori</span><b>60–115 MB each</b></li></ul></td></tr>
-            <tr><th scope="row">Wikipedia</th><td><ul><li><span>The 50,000 best English articles, with pictures</span><b>7 GB</b></li><li><span>Every article, as text</span><b>53 GB</b></li><li><span>Every article, with pictures</span><b>127 GB</b></li></ul></td></tr>
-            <tr><th scope="row">World map</th><td><ul><li><span>Continents down to cities and major roads, with place search</span><b>570 MB</b></li><li><span>Towns, main roads and rivers everywhere, with place search</span><b>3.8 GB</b></li></ul></td></tr>
-            <tr><th scope="row">Your area</th><td><ul><li><span>Directions: driving, walking and cycling routes with turn-by-turn steps</span><b>720 MB</b></li><li><span>Street addresses, streets and ZIP codes (US and Canada)</span><b>1.9 GB</b></li><li><span>Local places: parks, hospitals, schools, landmarks, every town</span><b>70 MB</b></li><li><span>Street map, down to single streets</span><b>1.5 GB</b></li></ul></td></tr>
-            <tr><th scope="row">Landmarks</th><td><ul><li><span>1.2 million places with Wikipedia articles, for "what's nearby"</span><b>2.4 GB</b></li></ul></td></tr>
-          </tbody>
-        </table>
+      <div class="extras">
+        <div class="extra reveal"><h3>Voice</h3><ul><li><b>650 MB</b>Speech recognition and a warm English voice</li><li><b>60–330 MB each</b>More voices, including natural-sounding Kokoro</li></ul></div>
+        <div class="extra reveal"><h3>Wikipedia</h3><ul><li><b>7 GB</b>The 50,000 best articles, with pictures</li><li><b>53 GB</b>Every article, as text</li><li><b>127 GB</b>Every article, with pictures</li></ul></div>
+        <div class="extra reveal"><h3>World map</h3><ul><li><b>570 MB</b>Continents to cities and major roads</li><li><b>3.8 GB</b>Towns, main roads and rivers everywhere</li></ul></div>
+        <div class="extra reveal"><h3>Your area</h3><ul><li><b>~720 MB</b>Driving, walking and cycling directions</li><li><b>~1.9 GB</b>Street addresses and ZIP codes</li><li><b>~1.5 GB</b>Street map, down to single streets</li></ul><p class="est">Estimates for a large state. Smaller areas need less.</p></div>
+        <div class="extra reveal"><h3>Landmarks</h3><ul><li><b>2.4 GB</b>1.2 million places with Wikipedia articles, for "what's nearby"</li></ul></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="anywhere" aria-labelledby="anywhere-t">
-      <div class="section-head">
-        <p class="eyebrow">Wherever you are</p>
-        <h2 id="anywhere-t">On your phone or your PC. On site or away.</h2>
-        <p class="lede">Dilby runs on one computer and opens in any browser. Nothing to install on the devices that use it.</p>
-      </div>
-      <div class="cards">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><h3>On your phone</h3><p>Open it in the browser and add it to your home screen. Scan a QR code once to set up a secure connection, and voice and notes can use the microphone.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3>On your PC</h3><p>The Windows app runs Dilby itself from the system tray. Any other computer just uses a browser.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg><h3>At home or the office</h3><p>One switch opens Dilby to your Wi-Fi or office network. Everyone signs in from their own device.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.75"/><path d="M3.5 12h17M12 3.25c2.3 2.5 3.5 5.4 3.5 8.75s-1.2 6.25-3.5 8.75c-2.3-2.5-3.5-5.4-3.5-8.75S9.7 5.75 12 3.25Z"/></svg><h3>Away</h3><p>Optional: reach it through your own VPN or a tunnelling service like Tailscale or Cloudflare Tunnel, or put it on your own domain with HTTPS. It stays local until you set that up.</p></div>
-      </div>
-    </section>
-
-    <section id="orgs" aria-labelledby="orgs-t">
-      <div class="section-head">
+  <section id="orgs" aria-labelledby="orgs-t">
+    <div class="wrap">
+      <div class="head">
         <p class="eyebrow">For organizations</p>
         <h2 id="orgs-t">Small organizations and non-profits, too.</h2>
-        <p class="lede">Boards and committees, clinics, schools, food banks, faith groups, small firms and field teams: anywhere records shouldn't leave the building, or there's no internet to leave by. Dilby is free for personal and community use. Pricing for other organizations isn't set yet, so tell us what you need.</p>
+        <p class="lede">Boards and committees, clinics, schools, food banks, faith groups and small firms: anywhere records shouldn't leave the building. Dilby is free for personal and community use; pricing for other organizations isn't set yet, so tell us what you need.</p>
       </div>
       <div class="two">
-        <div class="panel">
+        <div class="panel reveal">
           <h3>Available today</h3>
           <ul>
             <li>Private meeting notes, with summaries you steer</li>
-            <li>Voice conversations from any phone or PC on your network</li>
+            <li>Voice from any phone or PC on your network</li>
             <li>Runs with zero internet once installed</li>
-            <li>Every learned fact and every request is attributed to a person</li>
-            <li>Admin panel with health checks, usage, energy and an audit log</li>
-            <li>Host-approved accounts, two-factor sign-in and revocable keys</li>
+            <li>Every learned fact and request is attributed to a person</li>
+            <li>Admin panel with health, usage, energy and an audit log</li>
+            <li>Host-approved accounts, two-factor sign-in, revocable keys</li>
           </ul>
         </div>
-        <div class="panel">
+        <div class="panel road reveal">
           <h3>On the roadmap</h3>
-          <ul class="road">
-            <li>Teams with permissions on shared memory <span class="badge soon">Planned</span></li>
-            <li>Company sign-in (SSO) <span class="badge soon">Planned</span></li>
-            <li>Data retention and deletion rules <span class="badge soon">Planned</span></li>
-            <li>Several machines and GPUs <span class="badge soon">Planned</span></li>
-            <li>Offline install and update bundles <span class="badge soon">Planned</span></li>
-            <li>Privacy layer that sends only cleaned requests to cloud models <span class="badge">Exploring</span></li>
+          <ul>
+            <li>Scheduled tasks and reminders <span class="soon">Planned</span></li>
+            <li>Long jobs that keep working after you close the tab <span class="soon">Planned</span></li>
+            <li>Data retention and deletion rules <span class="soon">Planned</span></li>
+            <li>A log of every request in and out <span class="soon">Planned</span></li>
+            <li>Teams with permissions on shared memory <span class="soon">Planned</span></li>
+            <li>Company sign-in (SSO) <span class="soon">Planned</span></li>
           </ul>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="tinkerers" aria-labelledby="tinkerers-t">
-      <div class="split">
-        <div class="section-head">
-          <p class="eyebrow">For tinkerers</p>
-          <h2 id="tinkerers-t">A private AI you can script.</h2>
-          <p class="lede">The same Dilby that answers everyone else is there for your terminal, your scripts and your other AI tools.</p>
-          <ul class="rules">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><div><b>Coding agent in your terminal</b><span>The Dilby CLI reads, edits and runs code in your project, with permission modes you choose. Its sessions show up in the web app, so you can follow along from your phone.</span></div></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M16 7l2.5 2.5M14 9l2 2"/></svg><div><b>Access tokens</b><span>Everyone gets a personal token for their own tools, so what Dilby learns through it is signed with their name. The host issues app tokens for scripts and automations, each with its own limits.</span></div></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><div><b>APIs your tools already speak</b><span>OpenAI- and Anthropic-compatible endpoints, plus an MCP server, so apps and agents like Claude Code can hand Dilby work.</span></div></li>
-          </ul>
-        </div>
-        <div class="term" role="img" aria-label="Terminal example: signing the CLI in and calling Dilby's API">
-          <div class="term-bar"><span></span><span></span><span></span></div>
-<pre><span class="c"># sign the CLI in once, then give it a task</span>
-<b>$</b> node dilby.ts login http://192.168.1.20:8420
-<b>$</b> node dilby.ts
-<span class="c">› add tests for the date parser</span>
-
-<span class="c"># or call it from any script</span>
-<b>$</b> curl http://192.168.1.20:8420/v1/chat/completions \
-    -H "Authorization: Bearer dilby_app_…" \
-    -d '{"model":"dilby","messages":[{"role":"user",
-         "content":"What is running low this week?"}]}'</pre>
-        </div>
-      </div>
-    </section>
-
-    <section id="how" aria-labelledby="how-t">
-      <div class="section-head">
+  <section id="how" class="alt" aria-labelledby="how-t">
+    <div class="wrap">
+      <div class="head center">
         <p class="eyebrow">How it works</p>
         <h2 id="how-t">Up and running in an afternoon.</h2>
       </div>
       <ol class="steps">
-        <li><h3>Install it on one computer</h3><p>Run the Windows app on a PC with a capable graphics card, and tick the extras you want. Dilby downloads everything once; after that it needs no internet at all.</p></li>
-        <li><h3>Invite your people</h3><p>Flip one switch and every phone, tablet and laptop on your network can use Dilby in a browser. You approve each person who joins.</p></li>
-        <li><h3>Let it learn together</h3><p>Everyday facts one person mentions help everyone else, credited to whoever said them. Health, money and anything personal stay with their author.</p></li>
+        <li class="reveal" style="--c:var(--sun)"><h3>Install it on one computer</h3><p>Run the Windows app on a PC with a capable graphics card and check the extras you want. Dilby downloads everything once; after that it needs no internet at all.</p></li>
+        <li class="reveal" style="--c:var(--pink)"><h3>Invite your people</h3><p>Flip one switch and every phone, tablet and laptop on your network can use Dilby in a browser. You approve each person who joins.</p></li>
+        <li class="reveal" style="--c:#8fa2ff"><h3>Let it learn together</h3><p>Everyday facts one person mentions help everyone else, credited to whoever said them. Health, money and anything personal stay with their author.</p></li>
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section id="access" aria-labelledby="access-t">
+  <section id="access" aria-labelledby="access-t">
+    <div class="wrap">
       <div class="signup">
-        <div class="section-head" style="margin:0">
+        <div style="display:grid;gap:16px">
           <p class="eyebrow">Early access</p>
-          <h2 id="access-t">Get Dilby early.</h2>
+          <h2 id="access-t">Bring Dilby home early.</h2>
           <p class="lede">We're letting people in a few at a time. Tell us a little about where Dilby would live, and we'll be in touch.</p>
           <p class="fine">We'll only use your email to contact you about Dilby early access.</p>
         </div>
@@ -642,7 +635,7 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; display: f
                 <select id="f-size" name="size"><option value="">Choose…</option><option>1–10 people</option><option>11–50</option><option>51–250</option><option>251–1,000</option><option>More than 1,000</option></select>
               </div>
             </div>
-            <div class="field"><label for="f-use">What would you use it for?</label><textarea id="f-use" name="use" placeholder="e.g. private notes for our board meetings, or a family assistant that knows our routines"></textarea></div>
+            <div class="field"><label for="f-use">What would you use it for?</label><textarea id="f-use" name="use" placeholder="e.g. a family assistant that knows our routines, or private notes for our board meetings"></textarea></div>
             <fieldset>
               <legend>Do you need fully offline or air-gapped use?</legend>
               <div class="choices">
@@ -660,31 +653,45 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; display: f
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="faq" aria-labelledby="faq-t">
-      <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-t">FAQ</h2></div>
+  <section id="faq" class="alt" aria-labelledby="faq-t">
+    <div class="wrap">
+      <div class="head center"><p class="eyebrow">Questions</p><h2 id="faq-t">FAQ</h2></div>
       <div class="faq">
-        <details open><summary>Does anything I say reach OpenAI, Anthropic, Meta or Google?</summary><p>No. Dilby's model, speech recognition and voices run on your computer, so your chats, recordings and notes stay there. We don't collect, analyze or sell anything, because nothing is sent to us: there's no telemetry and no Dilby server in the middle. If the host allows web search, a chat has to switch it on, and only the searches and pages Dilby looks up go out.</p></details>
-        <details><summary>How does it compare with ChatGPT or Claude?</summary><p>You get the same kinds of features: chat, a thinking mode, voice, meeting notes and a coding agent. The intelligence comes from an open-weight model (Qwen3.6 35B-A3B) running on your graphics card. It's strong at everyday writing, questions, summaries and code, but the biggest cloud models are still ahead on the hardest problems. In exchange you get privacy, a fixed cost and a memory your group shares.</p></details>
-        <details><summary>Does it need the internet?</summary><p>Only to download things during setup: the model (about 23 GB) and any extras you pick, such as voice (about 650 MB), Wikipedia (7 to 127 GB), the world map (0.6 to 3.8 GB) or maps and directions for your area (a few GB for a US state). After that Dilby runs with the network cable unplugged, voice, meeting notes and directions included. Offline install bundles for air-gapped sites are planned.</p></details>
-        <details><summary>What hardware do I need?</summary><p>A Windows 10 or 11 PC with an NVIDIA graphics card with 12 GB of memory (AMD and Intel cards work through Vulkan, more slowly), 32 GB of RAM and about 25 GB of free disk, plus room for any extras. On a 12 GB laptop GPU it writes about 35 tokens (roughly 25 words) a second. Voice and notes run on the processor. Linux and macOS work from source.</p></details>
-        <details><summary>Is it free?</summary><p>Yes, for personal and community use, with every feature. Other organizations will pay for team controls, sign-in, scale and support; pricing isn't set yet.</p></details>
+        <details open><summary>Does anything I say reach OpenAI, Anthropic, Meta or Google?</summary><p>No. Dilby's model, speech recognition and voices run on your computer, so your chats, recordings and notes stay there. We don't collect, analyze or sell anything, because nothing is sent to us: there's no telemetry and no Dilby server in the middle. A new Dilby is air-gapped; if the host allows the web, a chat has to switch it on, and only the searches and pages Dilby looks up go out.</p></details>
+        <details><summary>How does it compare with ChatGPT or Claude?</summary><p>You get the same kinds of features: chat, a thinking mode, voice, meeting notes and a coding agent. The intelligence comes from an open-weight model (Qwen4 35B-A3B) running on your graphics card. It's strong at everyday writing, questions, summaries and code, but the biggest cloud models are still ahead on the hardest problems. In exchange you get privacy, a fixed cost and a memory your group shares.</p></details>
+        <details><summary>Does it need the internet?</summary><p>Only to download things during setup: the model (about 37 GB) and any extras you pick. After that Dilby runs with the network cable unplugged, voice, meeting notes and directions included.</p></details>
+        <details><summary>What hardware do I need?</summary><p>A Windows 10 or 11 PC with an NVIDIA graphics card with 12 GB of memory (AMD and Intel cards work through Vulkan, more slowly), 32 GB of RAM and about 45 GB of free disk, plus room for any extras. Voice and notes run on the processor. Linux and macOS work from source.</p></details>
+        <details><summary>Is it free?</summary><p>Yes, for personal and community use, with every feature and no subscription. Other organizations will pay for team controls, sign-in, scale and support; pricing isn't set yet.</p></details>
         <details><summary>Who can read my meeting notes?</summary><p>Only you. Other members can't open them, neither can the host in the app, and Dilby never turns them into shared memories. The audio is transcribed on Dilby's computer and isn't kept; only the text is saved, until you delete it.</p></details>
-        <details><summary>What gets shared between people?</summary><p>Short facts Dilby learns, like what's running low in the pantry or when the hall is booked, credited to whoever said them. Never whole chats or meeting notes, and never health, money, relationships or things about other people. You can see and forget everything Dilby knows from you, and private chats share nothing.</p></details>
-        <details><summary>How is it different from Ollama or Open WebUI?</summary><p>Those are great tools for one person. Dilby is built for a group: one install serves everyone on your network, the host approves who joins, and Dilby keeps a shared memory with authorship. Voice conversations and meeting notes come built in.</p></details>
+        <details><summary>How is it different from Ollama or Open WebUI?</summary><p>Those are great tools for one person. Dilby is built for a household or group: one install serves everyone on your network, the host approves who joins, and Dilby keeps a shared memory with authorship. Voice, meeting notes and a coding agent come built in.</p></details>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+</main>
 
-  <footer>
-    <span>Dilby · Distributed Intelligence Living Beside You</span>
-    <span>Made for homes, communities and teams that keep their data close.</span>
-  </footer>
-</div>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#main"><svg class="mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffd23f"/><circle cx="26" cy="40" r="13" fill="#ff6fa5"/><path d="M26 27A13 13 0 0 1 39 40H26Z" fill="#14142b"/><rect x="39" y="10" width="8" height="43" rx="1.5" fill="#3b5bff"/></svg>Dilby</a>
+    <span>Distributed Intelligence Living Beside You · AI that stays at home.</span>
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </div>
+</footer>
 
 <script>
 (() => {
+  // Header gets a line once the page scrolls; sections fade in as they arrive.
+  const bar = document.getElementById('top-bar');
+  const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  } else document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+
   const form = document.getElementById('form');
   const org = document.getElementById('org-fields');
   const err = document.getElementById('err');
